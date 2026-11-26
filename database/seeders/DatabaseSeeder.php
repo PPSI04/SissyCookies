@@ -3,21 +3,25 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed the application's database.
+     * Akun admin ini hanya untuk development: GANTI password sebelum rilis/UAT.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@sissycookies.test'],
+            [
+                'name'     => 'Admin Sissy Cookies',
+                'phone'    => '081200000000',
+                'address'  => 'Jl. Garuda Kencana 3, Kencana Loka, Tangerang Selatan',
+                'password' => Hash::make('password'),
+                'role'     => 'admin',
+            ]
+        );
     }
 }
