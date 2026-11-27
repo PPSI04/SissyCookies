@@ -1,11 +1,7 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+// Setiap modul memakai file rute sendiri agar tidak terjadi konflik Git.
+// Tambahkan satu baris require untuk modul Anda di bawah ini.
+// Modul lain sebaiknya memakai nama rute: login, register, orders.create.
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
-Auth::routes();
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+require __DIR__ . '/catalog.php';   // 5.1.2 informasi produk & stok
