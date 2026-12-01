@@ -33,17 +33,17 @@ class ProductSeeder extends Seeder
                 'availability_status' => 'available',
                 'description' => 'Fudgy brownies baked fresh to order. Sold per box.',
                 'variants' => [
-                    ['Original Brownies (box)', 55000, 1, true],
-                    ['Almond Brownies (box)', 65000, 1, true],
+                    ['Original Brownies', 55000, 1, true],
+                    ['Almond Brownies', 65000, 1, true],
                 ],
             ],
             [
                 'product_name' => 'Cake',
                 'category' => 'cake',
-                'availability_status' => 'unavailable',  // produk tidak tersedia
-                'description' => 'Soft sponge cake. Currently not available.',
+                'availability_status' => 'available',
+                'description' => 'Soft sponge cake.',
                 'variants' => [
-                    ['Pandan Cake', 60000, 1, true],
+                    ['Pandan Cake', 60000, 1, false],
                 ],
             ],
             [

@@ -6,6 +6,7 @@ use App\Models\Product;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use App\Models\ProductVariant;
 
 /**
  * Modul informasi produk & stok (WBS 5.1.2) — UC-02, FR-02.
@@ -65,5 +66,15 @@ class ProductController extends Controller
         $product->load('variants');
 
         return view('products.show', ['product' => $product]);
+    }
+    
+    /** UI detail langsung berdasarkan varian yang dipilih customer. */
+    public function showVariant(ProductVariant $variant): View
+    {
+        $variant->load('product');
+
+        $product = $variant->product;
+
+    return view('products.show', compact('variant', 'product'));
     }
 }

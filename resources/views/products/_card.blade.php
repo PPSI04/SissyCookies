@@ -11,7 +11,7 @@
 
     {{-- Foto produk --}}
     <a
-        href="{{ route('products.show', $product) }}"
+        href="{{ route('variants.show', $variant) }}"
         class="text-decoration-none"
         tabindex="-1"
         aria-hidden="true"
@@ -29,7 +29,7 @@
 
             <h2 class="h6 card-title mb-0">
                 <a
-                    href="{{ route('products.show', $product) }}"
+                    href="{{ route('variants.show', $variant) }}"
                     class="sc-card-link"
                 >
                     {{ $variant->variant_name }}
@@ -65,7 +65,7 @@
 
         {{-- Detail produk --}}
         <a
-            href="{{ route('products.show', $product) }}"
+            href="{{ route('variants.show', $variant) }}"
             class="btn btn-sc btn-sm mt-auto"
         >
             View Details
