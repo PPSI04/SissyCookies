@@ -51,7 +51,7 @@ class ProductionScheduleController extends Controller
         ]);
 
         return redirect()
-            ->route('schedules.index')
+            ->route('admin.schedules.index')
             ->with('success', 'Jadwal kuota produksi berhasil ditambahkan.');
     }
 
@@ -71,7 +71,7 @@ class ProductionScheduleController extends Controller
         ]);
 
         return redirect()
-            ->route('schedules.index')
+            ->route('admin.schedules.index')
             ->with('success', 'Jadwal kuota produksi berhasil diperbarui.');
     }
 
@@ -84,7 +84,7 @@ class ProductionScheduleController extends Controller
         $label = $schedule->is_open ? 'dibuka' : 'ditutup';
 
         return redirect()
-            ->route('schedules.index')
+            ->route('admin.schedules.index')
             ->with('success', "Jadwal tanggal {$schedule->production_date->format('d M Y')} berhasil {$label}.");
     }
 
@@ -92,14 +92,14 @@ class ProductionScheduleController extends Controller
     {
         if ($schedule->orders()->exists()) {
             return redirect()
-                ->route('schedules.index')
+                ->route('admin.schedules.index')
                 ->with('error', 'Jadwal tidak dapat dihapus karena sudah memiliki pesanan.');
         }
 
         $schedule->delete();
 
         return redirect()
-            ->route('schedules.index')
+            ->route('admin.schedules.index')
             ->with('success', 'Jadwal produksi berhasil dihapus.');
     }
 }

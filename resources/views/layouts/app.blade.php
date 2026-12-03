@@ -50,61 +50,76 @@
                 </ul>
 
                 <!-- Authentication Links -->
-                <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+<ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
 
-                    @guest
-                        @if (Route::has('login'))
-                            <li class="nav-item">
-                                <a class="btn btn-outline-light btn-sm px-3"
-                                   href="{{ route('login') }}">
-                                    Login
-                                </a>
-                            </li>
-                        @endif
+    @guest
+        @if (Route::has('login'))
+            <li class="nav-item">
+                <a class="btn btn-outline-light btn-sm px-3"
+                   href="{{ route('login') }}">
+                    Login
+                </a>
+            </li>
+        @endif
 
-                        @if (Route::has('register'))
-                            <li class="nav-item">
-                                <a class="btn btn-light btn-sm px-3"
-                                   href="{{ route('register') }}">
-                                    Register
-                                </a>
-                            </li>
-                        @endif
+        @if (Route::has('register'))
+            <li class="nav-item">
+                <a class="btn btn-light btn-sm px-3"
+                   href="{{ route('register') }}">
+                    Register
+                </a>
+            </li>
+        @endif
 
-                    @else
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle"
-                               href="#"
-                               id="navbarDropdown"
-                               role="button"
-                               data-bs-toggle="dropdown"
-                               aria-expanded="false">
-                                {{ Auth::user()->name }}
-                            </a>
+    @else
+        {{-- Admin Navigation --}}
+        @if (Auth::user()->role === 'admin')
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.dashboard') }}">
+                    Admin Dashboard
+                </a>
+            </li>
 
-                            <ul class="dropdown-menu dropdown-menu-end"
-                                aria-labelledby="navbarDropdown">
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.schedules.index') }}">
+                    Production Schedule
+                </a>
+            </li>
+        @endif
 
-                                <li>
-                                    <a class="dropdown-item"
-                                       href="{{ route('logout') }}"
-                                       onclick="event.preventDefault();
-                                       document.getElementById('logout-form').submit();">
-                                        Logout
-                                    </a>
-                                </li>
-                            </ul>
+        {{-- User Dropdown --}}
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle"
+               href="#"
+               id="navbarDropdown"
+               role="button"
+               data-bs-toggle="dropdown"
+               aria-expanded="false">
+                {{ Auth::user()->name }}
+            </a>
 
-                            <form id="logout-form"
-                                  action="{{ route('logout') }}"
-                                  method="POST"
-                                  class="d-none">
-                                @csrf
-                            </form>
-                        </li>
-                    @endguest
+            <ul class="dropdown-menu dropdown-menu-end"
+                aria-labelledby="navbarDropdown">
+                <li>
+                    <a class="dropdown-item"
+                       href="{{ route('logout') }}"
+                       onclick="event.preventDefault();
+                       document.getElementById('logout-form').submit();">
+                        Logout
+                    </a>
+                </li>
+            </ul>
 
-                </ul>
+            <form id="logout-form"
+                  action="{{ route('logout') }}"
+                  method="POST"
+                  class="d-none">
+                @csrf
+            </form>
+        </li>
+    @endguest
+
+</ul>
             </div>
         </div>
     </nav>

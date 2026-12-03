@@ -7,11 +7,7 @@ use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Data awal untuk pengembangan lokal.
-     * Akun admin ini hanya untuk development.
-     * Ganti password sebelum rilis/UAT.
-     */
+    // Akun admin ini hanya untuk development: ganti password-nya sebelum rilis/UAT.
     public function run(): void
     {
         // Create or update default admin account
@@ -20,13 +16,12 @@ class DatabaseSeeder extends Seeder
             [
                 'name'     => 'Admin Sissy Cookies',
                 'phone'    => '081200000000',
-                'address'  => 'Jl. xx, xxx',
+                'address'  => 'Jl. Garuda Kencana 3, Kencana Loka, Tangerang Selatan',
                 'password' => Hash::make('admin12345'),
                 'role'     => 'admin',
             ]
         );
 
-        // Seed sample product catalog
         $this->call(ProductSeeder::class);
     }
 }

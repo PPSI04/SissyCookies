@@ -4,7 +4,7 @@
 @section('title', 'Sign Up - Sissy Cookies')
 
 @section('content')
-<div class="container py-5">
+<div class="container py-4">
     <div class="row justify-content-center">
         <div class="col-md-6">
 
@@ -131,9 +131,7 @@
 
                         <!-- Submit Button -->
                         <div class="d-grid mb-3">
-                            <button type="submit" class="btn btn-primary">
-                                Sign Up
-                            </button>
+                            <button type="submit" class="btn btn-sc">Sign Up</button>
                         </div>
 
                         <!-- Login Link -->
