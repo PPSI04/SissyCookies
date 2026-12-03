@@ -23,10 +23,13 @@ class User extends Authenticatable
 
     protected function casts(): array
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
+        return ['password' => 'hashed'];
+    }
+
+    // Tabel users tidak punya kolom remember_token (sesuai SDD), jadi fitur "remember me" dimatikan
+    public function getRememberTokenName(): string
+    {
+        return '';
     }
 
     public function isAdmin(): bool
