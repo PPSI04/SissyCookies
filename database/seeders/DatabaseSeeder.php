@@ -8,14 +8,20 @@ use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
+    // Akun admin ini hanya untuk development: ganti password-nya sebelum rilis/UAT.
     public function run(): void
     {
-        $admin = User::firstOrNew(['email' => 'admin@sissycookies.test']);
-        $admin->forceFill([
-            'name' => 'Admin Sissy Cookies',
-            'phone' => '081200000000',
-            'password' => Hash::make('admin12345'),
-            'role' => 'admin',
-        ])->save();
+        User::updateOrCreate(
+            ['email' => 'admin@sissycookies.test'],
+            [
+                'name'     => 'Admin Sissy Cookies',
+                'phone'    => '081200000000',
+                'address'  => 'Jl. Garuda Kencana 3, Kencana Loka, Tangerang Selatan',
+                'password' => Hash::make('admin12345'),
+                'role'     => 'admin',
+            ]
+        );
+
+        $this->call(ProductSeeder::class);
     }
 }
