@@ -10,9 +10,14 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    protected $table = 'users';
+    protected $primaryKey = 'id_user';   // sesuai kamus data SDD (bukan "id")
+
     protected $fillable = [
-        'name',
-        'email',
+        'name', 
+        'email', 
+        'phone', 
+        'address', 
         'password',
     ];
 

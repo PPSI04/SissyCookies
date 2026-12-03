@@ -3,9 +3,9 @@
 @section('content')
 <div class="container">
     <div class="card">
-        <div class="card-header">Dashboard Admin</div>
+        <div class="card-header">Admin Dashboard</div>
         <div class="card-body">
-            Selamat datang, {{ Auth::user()->name }}. Anda login sebagai Admin.
+            Welcome, {{ Auth::user()->name }}. You are logged in as Admin.
         </div>
     </div>
 </div>
