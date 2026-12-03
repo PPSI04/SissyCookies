@@ -2,10 +2,19 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * Tabel 3e SDD: orders.
+ */
 class Order extends Model
 {
+    /** Status pesanan yang tidak lagi memakai kuota produksi (SDD Bab 6.1). */
+    public const RELEASED_STATUSES = ['Dibatalkan', 'Ditolak'];
+
+    protected $table = 'orders';
     protected $primaryKey = 'id_order';
 
     protected $fillable = [
@@ -27,10 +36,11 @@ class Order extends Model
     ];
 
     protected $casts = [
-        'order_date' => 'datetime',
-        'requested_date' => 'date',
-        'completed_at' => 'datetime',
-        'total_amount' => 'decimal:2',
+        'order_date'        => 'datetime',
+        'requested_date'    => 'date',
+        'total_quota_units' => 'integer',
+        'total_amount'      => 'decimal:2',
+        'completed_at'      => 'datetime',
     ];
 
     // Supaya Laravel pakai id_order saat route model binding (bukan 'id')
@@ -39,7 +49,6 @@ class Order extends Model
         return 'id_order';
     }
 
-    // Relasi-relasi
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id', 'id_user');
@@ -50,7 +59,7 @@ class Order extends Model
         return $this->belongsTo(User::class, 'created_by', 'id_user');
     }
 
-    public function schedule()
+    public function schedule(): BelongsTo
     {
         return $this->belongsTo(ProductionSchedule::class, 'schedule_id', 'id_schedule');
     }
@@ -58,5 +67,11 @@ class Order extends Model
     public function items()
     {
         return $this->hasMany(OrderItem::class, 'order_id', 'id_order');
+    }
+
+    /** Pesanan aktif yang menghitung pemakaian kuota produksi. */
+    public function scopeActiveQuota(Builder $query): Builder
+    {
+        return $query->whereNotIn('order_status', self::RELEASED_STATUSES);
     }
 }
