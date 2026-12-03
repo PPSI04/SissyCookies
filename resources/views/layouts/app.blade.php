@@ -18,10 +18,14 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav me-auto">
+            <ul class="navbar-nav mx-auto gap-md-3">
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('home', 'products.*') ? 'active' : '' }}"
                        href="{{ route('home') }}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('schedules.*') ? 'active' : '' }}"
+                       href="{{ route('schedules.index') }}">Kuota Produksi</a>
                 </li>
             </ul>
             <div class="d-flex gap-2">
