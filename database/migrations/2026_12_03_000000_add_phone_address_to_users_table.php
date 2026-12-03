@@ -8,10 +8,18 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->string('phone', 20)->default('')->after('email');
-            $table->text('address')->nullable()->after('phone');
-        });
+        if (!Schema::hasColumn('users', 'phone')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->string('phone', 20)->default('')->after('email');
+            });
+        }
+
+        if (!Schema::hasColumn('users', 'address')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->text('address')->nullable()->after('phone');
+            });
+        }
+
 
         // role menjadi ENUM sesuai SDD (dilewati di SQLite)
         if (Schema::getConnection()->getDriverName() !== 'sqlite') {
