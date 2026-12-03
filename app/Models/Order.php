@@ -50,6 +50,12 @@ class Order extends Model
         ];
     }
 
+    // Supaya Laravel pakai id_order saat route model binding (bukan 'id')
+    public function getRouteKeyName()
+    {
+        return 'id_order';
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id', 'id_user');

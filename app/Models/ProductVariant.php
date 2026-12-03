@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/** Tabel 3c SDD: product_variants. */
+/** Tabel product_variants. */
 class ProductVariant extends Model
 {
     protected $table = 'product_variants';

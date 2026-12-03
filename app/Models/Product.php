@@ -2,17 +2,20 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-/**
- * Tabel 3b SDD: products.
- * "Stok" pada sistem ini hanya berarti status ketersediaan (Tersedia / Tidak Tersedia)
- * yang ditentukan Admin, bukan jumlah kue jadi atau bahan baku (SRS, Tabel 2).
- */
 class Product extends Model
 {
+    protected $primaryKey = 'id_product';
+    protected $table = 'products';
+    protected $fillable = [
+        'product_name', 'category', 'description', 'image_url', 'availability_status',
+    ];
+
+/*"Stok" pada sistem ini hanya berarti status ketersediaan (Tersedia / Tidak Tersedia)*/
+
     /** Kategori untuk filter UI-03 (kunci disimpan di kolom category). */
     public const CATEGORIES = [
         'cookies'  => 'Cookies',
@@ -20,16 +23,10 @@ class Product extends Model
         'cake'     => 'Cake',
     ];
 
-    protected $table = 'products';
-    protected $primaryKey = 'id_product';
-
-    protected $fillable = [
-        'product_name', 'category', 'description', 'image_url', 'availability_status',
-    ];
 
     public function variants(): HasMany
     {
-        return $this->hasMany(ProductVariant::class, 'product_id', 'id_product')
+        return $this->hasMany('App\\Models\\ProductVariant', 'product_id', 'id_product')
             ->orderBy('price')
             ->orderBy('variant_name');
     }
@@ -52,11 +49,11 @@ class Product extends Model
     public function isAvailable(): bool
     {
         return $this->availability_status === 'available'
-            && $this->variants->contains(fn (ProductVariant $v) => (bool) $v->is_available);
+            && $this->variants->contains(fn ($v) => (bool) $v->is_available);
     }
 
     /** Varian hanya dapat dipesan bila produk dan varian sama-sama tersedia. */
-    public function isVariantOrderable(ProductVariant $variant): bool
+    public function isVariantOrderable(Model $variant): bool
     {
         return $this->availability_status === 'available' && (bool) $variant->is_available;
     }
@@ -64,7 +61,7 @@ class Product extends Model
     /** Label harga untuk kartu produk: "Rp65.000" atau "From Rp65.000" bila harga varian berbeda. */
     public function priceLabel(): string
     {
-        $pool = $this->variants->filter(fn (ProductVariant $v) => (bool) $v->is_available);
+        $pool = $this->variants->filter(fn ($v) => (bool) $v->is_available);
         if ($pool->isEmpty()) {
             $pool = $this->variants;
         }
