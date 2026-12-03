@@ -8,6 +8,11 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // Kolom role sudah dibuat di create_users_table (enum customer/admin); lewati agar tidak duplikat.
+        if (Schema::hasColumn('users', 'role')) {
+            return;
+        }
+
         Schema::table('users', function (Blueprint $table) {
             $table->string('role', 20)->default('customer')->after('password');
         });
@@ -15,8 +20,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('role');
-        });
+        // Kolom role dimiliki create_users_table; tidak dihapus di sini.
     }
 };

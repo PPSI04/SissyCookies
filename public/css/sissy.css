@@ -1,0 +1,77 @@
+/* Tema tosca Sissy Cookies (NFR-05): #20B2AA / #008080 */
+:root {
+    --sc-teal: #20B2AA;
+    --sc-teal-dark: #008080;
+    --sc-teal-darker: #006b6b;
+    --sc-bg: #F4F8F8;
+    --sc-border: #D5E5E4;
+}
+
+body { background: var(--sc-bg); color: #1f2933; }
+
+.sc-navbar { background: var(--sc-teal-dark); }
+.sc-navbar .navbar-brand { color: #fff; font-weight: 700; letter-spacing: .3px; }
+.sc-navbar .nav-link { color: rgba(255, 255, 255, .85); }
+.sc-navbar .nav-link:hover,
+.sc-navbar .nav-link.active { color: #fff; }
+.sc-navbar .navbar-toggler { border-color: rgba(255, 255, 255, .6); }
+.sc-navbar .navbar-toggler-icon { filter: invert(1); }
+
+.sc-footer { background: #fff; border-top: 1px solid var(--sc-border); color: #6b7280; }
+.sc-title { color: var(--sc-teal-dark); }
+.sc-price { color: var(--sc-teal-dark); }
+.sc-back { color: var(--sc-teal-dark); }
+
+.btn-sc { background: var(--sc-teal-dark); border-color: var(--sc-teal-dark); color: #fff; }
+.btn-sc:hover, .btn-sc:focus { background: var(--sc-teal-darker); border-color: var(--sc-teal-darker); color: #fff; }
+.btn-sc.disabled, .btn-sc:disabled { background: #9aa5a5; border-color: #9aa5a5; color: #fff; opacity: 1; pointer-events: none; }
+
+/* Pilihan kategori */
+.sc-pill {
+    display: inline-block; padding: .35rem 1.1rem; border-radius: 999px;
+    border: 1px solid var(--sc-teal); color: var(--sc-teal-dark); background: #fff;
+    text-decoration: none; font-weight: 500;
+}
+.sc-pill:hover { background: #e3f7f5; color: var(--sc-teal-darker); }
+.sc-pill.active { background: var(--sc-teal-dark); border-color: var(--sc-teal-dark); color: #fff; }
+
+/* Kartu produk */
+.sc-card { border: 1px solid var(--sc-border); border-radius: 14px; overflow: hidden; background: #fff; transition: box-shadow .15s; }
+.sc-card:hover { box-shadow: 0 6px 18px rgba(0, 128, 128, .12); }
+.sc-card-link { color: inherit; text-decoration: none; }
+.sc-card-link:hover { color: var(--sc-teal-dark); }
+.sc-card-unavailable .sc-img { filter: grayscale(.6); opacity: .75; }
+
+.sc-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #e8f1f1; }
+.sc-img-detail { border: 1px solid var(--sc-border); border-radius: 14px; }
+.sc-img-placeholder {
+    display: flex; align-items: center; justify-content: center;
+    color: #7a8b8b; font-size: .9rem;
+    background: repeating-conic-gradient(#eef4f4 0% 25%, #e3ecec 0% 50%) 50% / 24px 24px;
+}
+
+/* Status ketersediaan */
+.sc-badge-available { background: #e3f7f5; color: var(--sc-teal-darker); border: 1px solid var(--sc-teal); font-weight: 600; }
+.sc-badge-unavailable { background: #f3f4f6; color: #6b7280; border: 1px solid #d1d5db; font-weight: 600; }
+.sc-variant-off { text-decoration: line-through; color: #9ca3af !important; }
+
+/* Pilihan varian di halaman detail */
+.sc-variant-label { border: 1px solid #cbd5d5; background: #fff; color: #1f2933; text-align: left; }
+.btn-check:checked + .sc-variant-label { border-color: var(--sc-teal-dark); background: #e3f7f5; box-shadow: 0 0 0 1px var(--sc-teal-dark); }
+.btn-check:disabled + .sc-variant-label { opacity: .55; background: #f3f4f6; }
+
+.sc-qty { max-width: 11rem; }
+.sc-qty input::-webkit-outer-spin-button,
+.sc-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.sc-qty input[type=number] { -moz-appearance: textfield; }
+
+
+/* Badge kategori pada kartu varian */
+.sc-category-badge {
+    background: #e3f7f5;
+    color: var(--sc-teal-darker);
+    border: 1px solid var(--sc-border);
+    font-weight: 500;
+    font-size: .75rem;
+    padding: .35rem .65rem;
+}
