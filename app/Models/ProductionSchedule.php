@@ -27,6 +27,7 @@ class ProductionSchedule extends Model
         'is_open'         => 'boolean',
     ];
 
+    // Relasi: satu jadwal produksi bisa punya banyak pesanan
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class, 'schedule_id', 'id_schedule');

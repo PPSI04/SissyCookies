@@ -43,9 +43,30 @@ class Order extends Model
         'completed_at'      => 'datetime',
     ];
 
+    // Supaya Laravel pakai id_order saat route model binding (bukan 'id')
+    public function getRouteKeyName()
+    {
+        return 'id_order';
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id', 'id_user');
+    }
+
+    public function creator()
+    {
+        return $this->belongsTo(User::class, 'created_by', 'id_user');
+    }
+
     public function schedule(): BelongsTo
     {
         return $this->belongsTo(ProductionSchedule::class, 'schedule_id', 'id_schedule');
+    }
+
+    public function items()
+    {
+        return $this->hasMany(OrderItem::class, 'order_id', 'id_order');
     }
 
     /** Pesanan aktif yang menghitung pemakaian kuota produksi. */
