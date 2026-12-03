@@ -4,21 +4,20 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-            $table->rememberToken();
-            $table->timestamps();
+            $table->id('id_user');                                  // BIGINT UNSIGNED, PK, auto increment
+            $table->string('name', 100);                            // nama lengkap pelanggan / admin
+            $table->string('email', 100)->unique();                 // email login
+            $table->string('phone', 20);                            // nomor HP / WhatsApp
+            $table->text('address')->nullable();                    // wajib bagi Customer (divalidasi di aplikasi)
+            $table->string('password', 255);                        // hash bcrypt
+            $table->enum('role', ['customer', 'admin'])->default('customer');
+            $table->timestamps();                                   // created_at, updated_at (Null)
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
@@ -37,13 +36,10 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('users');
-        Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
+        Schema::dropIfExists('password_reset_tokens');
+        Schema::dropIfExists('users');
     }
 };

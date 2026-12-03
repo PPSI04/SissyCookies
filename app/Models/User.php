@@ -10,11 +10,14 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    protected $table = 'users';
+    protected $primaryKey = 'id_user';   // sesuai kamus data SDD (bukan "id")
+
     protected $fillable = [
-        'name',
-        'email',
-        'phone',
-        'address',
+        'name', 
+        'email', 
+        'phone', 
+        'address', 
         'password',
     ];
 
@@ -25,10 +28,13 @@ class User extends Authenticatable
 
     protected function casts(): array
     {
-        return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
-        ];
+        return ['password' => 'hashed'];
+    }
+
+    // Tabel users tidak punya kolom remember_token (sesuai SDD), jadi fitur "remember me" dimatikan.
+    public function getRememberTokenName(): string
+    {
+        return '';
     }
 
     public function isAdmin(): bool
