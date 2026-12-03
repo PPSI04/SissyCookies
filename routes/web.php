@@ -1,16 +1,20 @@
 <?php
 
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [ProductController::class, 'index'])
+    ->name('home');
 
-Auth::routes();
+Route::get('/products', [ProductController::class, 'index'])
+    ->name('products.index');
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/products/{product}', [ProductController::class, 'show'])
+    ->name('products.show');
 
-use App\Http\Controllers\OrderController;
+Route::get('/variants/{variant}', [ProductController::class, 'showVariant'])
+    ->name('variants.show');
 
 Route::middleware('auth')->group(function () {
     Route::get('/pesanan/buat', [OrderController::class, 'create'])->name('orders.create');

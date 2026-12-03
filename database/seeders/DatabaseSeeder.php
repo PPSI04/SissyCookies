@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\Hash;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Akun admin ini hanya untuk development: GANTI password sebelum rilis/UAT.
+     * Data awal untuk pengembangan lokal.
+     * Akun admin ini hanya untuk development: GANTI password-nya sebelum rilis/UAT.
      */
     public function run(): void
     {
@@ -23,5 +24,7 @@ class DatabaseSeeder extends Seeder
                 'role'     => 'admin',
             ]
         );
+
+        $this->call(ProductSeeder::class);   // data contoh katalog (modul 5.1.2)
     }
 }
