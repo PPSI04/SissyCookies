@@ -5,6 +5,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductionScheduleController;
 use Illuminate\Support\Facades\Route;
 
+// public
 Route::get('/', [ProductController::class, 'index'])
     ->name('home');
 
@@ -17,7 +18,10 @@ Route::get('/products/{product}', [ProductController::class, 'show'])
 Route::get('/variants/{variant}', [ProductController::class, 'showVariant'])
     ->name('variants.show');
 
-// Modul 3: Pemesanan Produk
+// After login 
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('account.home');
+
+// Customer
 Route::middleware('auth')->group(function () {
     Route::get('/pesanan/buat', [OrderController::class, 'create'])->name('orders.create');
     Route::post('/pesanan', [OrderController::class, 'store'])->name('orders.store');
@@ -36,3 +40,7 @@ Route::patch('/kuota-produksi/{schedule}/toggle', [ProductionScheduleController:
     ->name('schedules.toggle');
 Route::delete('/kuota-produksi/{schedule}', [ProductionScheduleController::class, 'destroy'])
     ->name('schedules.destroy');
+// Admin
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+});
