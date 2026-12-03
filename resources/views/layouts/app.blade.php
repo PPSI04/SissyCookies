@@ -23,6 +23,14 @@
                     <a class="nav-link {{ request()->routeIs('home', 'products.*') ? 'active' : '' }}"
                        href="{{ route('home') }}">Home</a>
                 </li>
+                @auth
+                    @if (auth()->user()->isAdmin())
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}"
+                               href="{{ route('admin.orders.index') }}">Orders</a>
+                        </li>
+                    @endif
+                @endauth
             </ul>
             <div class="d-flex gap-2">
                 {{-- Rute login/register dibuat modul 5.1.1; sebelum ada, tautan diarahkan ke "#". --}}

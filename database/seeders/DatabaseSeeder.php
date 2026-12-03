@@ -26,5 +26,6 @@ class DatabaseSeeder extends Seeder
         );
 
         $this->call(ProductSeeder::class);   // data contoh katalog (modul 5.1.2)
+        $this->call(OrderSeeder::class);     // data contoh pesanan (modul 5.2.1)
     }
 }
