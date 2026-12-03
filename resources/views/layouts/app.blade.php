@@ -23,13 +23,26 @@
                     <a class="nav-link {{ request()->routeIs('home', 'products.*') ? 'active' : '' }}"
                        href="{{ route('home') }}">Home</a>
                 </li>
+                @auth
+                    @if (auth()->user()->isAdmin())
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.bills.*') ? 'active' : '' }}"
+                               href="{{ route('admin.bills.index') }}">Transactions</a>
+                        </li>
+                    @endif
+                @endauth
             </ul>
-            <div class="d-flex gap-2">
-                {{-- Rute login/register dibuat modul 5.1.1; sebelum ada, tautan diarahkan ke "#". --}}
-                <a class="btn btn-outline-light btn-sm px-3"
-                   href="{{ Route::has('login') ? route('login') : '#' }}">Login</a>
-                <a class="btn btn-light btn-sm px-3"
-                   href="{{ Route::has('register') ? route('register') : '#' }}">Register</a>
+            <div class="d-flex gap-2 align-items-center">
+                @guest
+                    <a class="btn btn-outline-light btn-sm px-3" href="{{ route('login') }}">Login</a>
+                    <a class="btn btn-light btn-sm px-3" href="{{ route('register') }}">Register</a>
+                @else
+                    <span class="text-white small">{{ auth()->user()->name }}</span>
+                    <form method="POST" action="{{ route('logout') }}" class="m-0">
+                        @csrf
+                        <button class="btn btn-outline-light btn-sm px-3">Logout</button>
+                    </form>
+                @endguest
             </div>
         </div>
     </div>
