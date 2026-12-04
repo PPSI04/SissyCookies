@@ -47,6 +47,8 @@ Route::get('/home', function () {
         : redirect()->route('home');
 })->middleware('auth')->name('home.redirect');
  
+require __DIR__.'/billing.php';
+
 // Admin: Dashboard and Production Schedule Management
 Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')

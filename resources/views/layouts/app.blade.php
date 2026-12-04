@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,6 +16,11 @@
 </head>
 
 <body class="d-flex flex-column min-vh-100">
+
+    @php
+        $cartCount = array_sum(session('cart', []));
+        $isAdmin = Auth::check() && Auth::user()->role === 'admin';
+    @endphp
 
     <!-- Navigation Bar -->
     <nav class="navbar navbar-expand-md sc-navbar">
@@ -47,87 +51,121 @@
                             Home
                         </a>
                     </li>
+
+                    @auth
+                        @if (! $isAdmin && Route::has('orders.index'))
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('orders.*') ? 'active' : '' }}"
+                                   href="{{ route('orders.index') }}">
+                                    My Orders
+                                </a>
+                            </li>
+                        @endif
+                    @endauth
                 </ul>
 
-                <!-- Authentication Links -->
-<ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+                <!-- Right Navigation: Cart & Authentication -->
+                <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
 
-    @guest
-        @if (Route::has('login'))
-            <li class="nav-item">
-                <a class="btn btn-outline-light btn-sm px-3"
-                   href="{{ route('login') }}">
-                    Login
-                </a>
-            </li>
-        @endif
-
-        @if (Route::has('register'))
-            <li class="nav-item">
-                <a class="btn btn-light btn-sm px-3"
-                   href="{{ route('register') }}">
-                    Register
-                </a>
-            </li>
-        @endif
-
-    @else
-        {{-- Admin Navigation --}}
-        @if (Auth::user()->role === 'admin')
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('admin.dashboard') }}">
-                    Admin Dashboard
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('admin.schedules.index') }}">
-                    Production Schedule
-                </a>
-            </li>
-        @endif
-
-        {{-- User Dropdown --}}
-        <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle"
-               href="#"
-               id="navbarDropdown"
-               role="button"
-               data-bs-toggle="dropdown"
-               aria-expanded="false">
-                {{ Auth::user()->name }}
-            </a>
-
-            <ul class="dropdown-menu dropdown-menu-end"
-                aria-labelledby="navbarDropdown">
-                <li>
-                    <a class="dropdown-item"
-                       href="{{ route('logout') }}"
-                       onclick="event.preventDefault();
-                       document.getElementById('logout-form').submit();">
-                        Logout
-                    </a>
-                </li>
-                @auth
-                    @if (auth()->user()->isAdmin())
+                    {{-- Cart Link (Guest & Customer — UI-03 s.d. UI-06) --}}
+                    @if (! $isAdmin && Route::has('cart.index'))
                         <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}"
-                               href="{{ route('admin.orders.index') }}">Orders</a>
+                            <a class="nav-link {{ request()->routeIs('cart.*') ? 'active fw-semibold' : '' }}"
+                               href="{{ route('cart.index') }}">
+                                Cart
+                                @if ($cartCount > 0)
+                                    <span class="badge rounded-pill bg-light text-dark ms-1">
+                                        {{ $cartCount }}
+                                    </span>
+                                @endif
+                            </a>
                         </li>
                     @endif
-                @endauth
-            </ul>
-            <div class="d-flex gap-2 align-items-center">
-                @guest
-                    <a class="btn btn-outline-light btn-sm px-3" href="{{ route('login') }}">Login</a>
-                    <a class="btn btn-light btn-sm px-3" href="{{ route('register') }}">Register</a>
-                @else
-                    <span class="text-white small">{{ auth()->user()->name }}</span>
-                    <form method="POST" action="{{ route('logout') }}" class="m-0">
-                        @csrf
-                        <button class="btn btn-outline-light btn-sm px-3">Logout</button>
-                    </form>
-                @endguest
+
+                    @guest
+                        @if (Route::has('login'))
+                            <li class="nav-item">
+                                <a class="btn btn-outline-light btn-sm px-3"
+                                   href="{{ route('login') }}">
+                                    Login
+                                </a>
+                            </li>
+                        @endif
+
+                        @if (Route::has('register'))
+                            <li class="nav-item">
+                                <a class="btn btn-light btn-sm px-3"
+                                   href="{{ route('register') }}">
+                                    Register
+                                </a>
+                            </li>
+                        @endif
+                    @else
+                        {{-- Admin Navigation --}}
+                        @if ($isAdmin)
+                            @if (Route::has('admin.dashboard'))
+                                <li class="nav-item">
+                                    <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"
+                                       href="{{ route('admin.dashboard') }}">
+                                        Admin Dashboard
+                                    </a>
+                                </li>
+                            @endif
+
+                            @if (Route::has('admin.orders.index'))
+                                <li class="nav-item">
+                                    <a class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}"
+                                       href="{{ route('admin.orders.index') }}">
+                                        Orders
+                                    </a>
+                                </li>
+                            @endif
+
+                            @if (Route::has('admin.schedules.index'))
+                                <li class="nav-item">
+                                    <a class="nav-link {{ request()->routeIs('admin.schedules.*') ? 'active' : '' }}"
+                                       href="{{ route('admin.schedules.index') }}">
+                                        Production Schedule
+                                    </a>
+                                </li>
+                            @endif
+                        @endif
+
+                        {{-- User Dropdown --}}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle"
+                               href="#"
+                               id="navbarDropdown"
+                               role="button"
+                               data-bs-toggle="dropdown"
+                               aria-expanded="false">
+                                {{ Auth::user()->name }}
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-end"
+                                aria-labelledby="navbarDropdown">
+                                @if (! $isAdmin && Route::has('orders.index'))
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route('orders.index') }}">
+                                            My Orders
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                @endif
+
+                                <li>
+                                    <form method="POST" action="{{ route('logout') }}" class="m-0">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item">
+                                            Logout
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    @endguest
+
+                </ul>
             </div>
         </div>
     </nav>
