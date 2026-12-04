@@ -1,27 +1,112 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>@yield('title', 'Sissy Cookies')</title>
+
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
     <link href="{{ asset('css/sissy.css') }}" rel="stylesheet">
+
     @stack('styles')
 </head>
+
 <body class="d-flex flex-column min-vh-100">
 
-<nav class="navbar navbar-expand-md sc-navbar">
-    <div class="container">
-        <a class="navbar-brand" href="{{ route('home') }}">Sissy Cookies</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav me-auto">
-                <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('home', 'products.*') ? 'active' : '' }}"
-                       href="{{ route('home') }}">Home</a>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-md sc-navbar">
+        <div class="container">
+
+            <!-- Brand -->
+            <a class="navbar-brand" href="{{ route('home') }}">
+                Sissy Cookies
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNav"
+                    aria-controls="mainNav"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse" id="mainNav">
+
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('home', 'products.*') ? 'active' : '' }}"
+                           href="{{ route('home') }}">
+                            Home
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Authentication Links -->
+<ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+
+    @guest
+        @if (Route::has('login'))
+            <li class="nav-item">
+                <a class="btn btn-outline-light btn-sm px-3"
+                   href="{{ route('login') }}">
+                    Login
+                </a>
+            </li>
+        @endif
+
+        @if (Route::has('register'))
+            <li class="nav-item">
+                <a class="btn btn-light btn-sm px-3"
+                   href="{{ route('register') }}">
+                    Register
+                </a>
+            </li>
+        @endif
+
+    @else
+        {{-- Admin Navigation --}}
+        @if (Auth::user()->role === 'admin')
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.dashboard') }}">
+                    Admin Dashboard
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.schedules.index') }}">
+                    Production Schedule
+                </a>
+            </li>
+        @endif
+
+        {{-- User Dropdown --}}
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle"
+               href="#"
+               id="navbarDropdown"
+               role="button"
+               data-bs-toggle="dropdown"
+               aria-expanded="false">
+                {{ Auth::user()->name }}
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-end"
+                aria-labelledby="navbarDropdown">
+                <li>
+                    <a class="dropdown-item"
+                       href="{{ route('logout') }}"
+                       onclick="event.preventDefault();
+                       document.getElementById('logout-form').submit();">
+                        Logout
+                    </a>
                 </li>
                 @auth
                     @if (auth()->user()->isAdmin())
@@ -45,18 +130,22 @@
                 @endguest
             </div>
         </div>
-    </div>
-</nav>
+    </nav>
 
-<main class="flex-grow-1">
-    @yield('content')
-</main>
+    <!-- Main Content -->
+    <main class="flex-grow-1">
+        @yield('content')
+    </main>
 
-<footer class="sc-footer text-center py-3 small">
-    &copy; {{ date('Y') }} Sissy Cookies
-</footer>
+    <!-- Footer -->
+    <footer class="sc-footer text-center py-3 small">
+        &copy; {{ date('Y') }} Sissy Cookies
+    </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-@stack('scripts')
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    @stack('scripts')
+
 </body>
 </html>

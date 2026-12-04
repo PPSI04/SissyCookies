@@ -33,10 +33,21 @@ class Order extends Model
     protected $primaryKey = 'id_order';
 
     protected $fillable = [
-        'order_code', 'user_id', 'created_by', 'schedule_id',
-        'guest_name', 'guest_phone', 'guest_address',
-        'order_date', 'requested_date', 'total_quota_units', 'total_amount',
-        'order_status', 'customer_notes', 'cancel_reject_reason', 'completed_at',
+        'order_code',
+        'user_id',
+        'created_by',
+        'schedule_id',
+        'guest_name',
+        'guest_phone',
+        'guest_address',
+        'order_date',
+        'requested_date',
+        'total_quota_units',
+        'total_amount',
+        'order_status',
+        'customer_notes',
+        'cancel_reject_reason',
+        'completed_at',
     ];
 
     protected $casts = [
@@ -64,12 +75,12 @@ class Order extends Model
 
     public function schedule(): BelongsTo
     {
-        return $this->belongsTo(ProductionSchedule::class, 'schedule_id', 'id_schedule');
+        return $this->belongsTo('App\\Models\\ProductionSchedule', 'schedule_id', 'id_schedule');
     }
 
     public function items(): HasMany
     {
-        return $this->hasMany(OrderItem::class, 'order_id', 'id_order');
+        return $this->hasMany('App\\Models\\OrderItem', 'order_id', 'id_order');
     }
 
     public function bill(): HasOne

@@ -3,17 +3,22 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class OrderItem extends Model
 {
-    protected $table = 'order_items';
-    public $timestamps = false; // order_items di repo tidak punya created_at/updated_at
+    // Tabel ini tidak punya kolom created_at/updated_at (sesuai kamus data)
+    public $timestamps = false;
+
     protected $primaryKey = 'id_order_item';
 
     protected $fillable = [
-        'order_id', 'variant_id', 'quantity', 'unit_price',
-        'quota_weight', 'subtotal', 'item_notes',
+        'order_id',
+        'variant_id',
+        'quantity',
+        'unit_price',
+        'quota_weight',
+        'subtotal',
+        'item_notes',
     ];
 
     protected $casts = [
@@ -21,12 +26,14 @@ class OrderItem extends Model
         'subtotal' => 'decimal:2',
     ];
 
-    public function order(): BelongsTo
+    // Relasi: item ini milik satu pesanan
+    public function order()
     {
         return $this->belongsTo(Order::class, 'order_id', 'id_order');
     }
 
-    public function variant(): BelongsTo
+    // Relasi: item ini merujuk ke satu varian produk
+    public function variant()
     {
         return $this->belongsTo(ProductVariant::class, 'variant_id', 'id_variant');
     }
