@@ -1,5 +1,4 @@
 <?php
-
 namespace Database\Seeders;
 
 use App\Models\User;
@@ -8,19 +7,17 @@ use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Data awal untuk pengembangan lokal.
-     * Akun admin ini hanya untuk development: GANTI password-nya sebelum rilis/UAT.
-     */
+    // Akun admin ini hanya untuk development: ganti password-nya sebelum rilis/UAT.
     public function run(): void
     {
+        // Create or update default admin account
         User::updateOrCreate(
             ['email' => 'admin@sissycookies.test'],
             [
                 'name'     => 'Admin Sissy Cookies',
                 'phone'    => '081200000000',
                 'address'  => 'Jl. Garuda Kencana 3, Kencana Loka, Tangerang Selatan',
-                'password' => Hash::make('password'),
+                'password' => Hash::make('admin12345'),
                 'role'     => 'admin',
             ]
         );

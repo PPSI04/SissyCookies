@@ -13,16 +13,26 @@ class User extends Authenticatable
     protected $table = 'users';
     protected $primaryKey = 'id_user';   // sesuai kamus data SDD (bukan "id")
 
-    protected $fillable = ['name', 'email', 'phone', 'address', 'password', 'role'];
+    protected $fillable = [
+        'name', 
+        'email', 
+        'phone', 
+        'address', 
+        'password',
+        'role',
+    ];
 
-    protected $hidden = ['password'];
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
 
     protected function casts(): array
     {
         return ['password' => 'hashed'];
     }
 
-    // Tabel users tidak punya kolom remember_token (sesuai SDD), jadi fitur "remember me" dimatikan.
+    // Tabel users tidak punya kolom remember_token (sesuai SDD), jadi fitur "remember me" dimatikan
     public function getRememberTokenName(): string
     {
         return '';

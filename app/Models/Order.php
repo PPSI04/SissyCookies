@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -17,6 +18,9 @@ class Order extends Model
 
     /** Status yang tidak menghitung kuota (kuota otomatis kembali, BR-04). */
     public const INACTIVE_STATUSES = ['Dibatalkan', 'Ditolak'];
+
+    /** Alias kompatibilitas jika ada pemanggilan konstanta lama. */
+    public const RELEASED_STATUSES = self::INACTIVE_STATUSES;
 
     /** Alur status yang boleh dijalankan Admin: status sekarang => status berikutnya. */
     public const FLOW = [
@@ -117,5 +121,11 @@ class Order extends Model
             'Selesai'             => 'text-bg-dark',
             default               => 'text-bg-danger',   // Dibatalkan, Ditolak
         };
+    }
+
+    /** Pesanan aktif yang menghitung pemakaian kuota produksi. */
+    public function scopeActiveQuota(Builder $query): Builder
+    {
+        return $query->whereNotIn('order_status', self::INACTIVE_STATUSES);
     }
 }
