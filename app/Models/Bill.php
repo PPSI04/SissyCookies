@@ -19,8 +19,14 @@ class Bill extends Model
     protected $primaryKey = 'id_bill';
 
     protected $fillable = [
-        'order_id', 'bill_number', 'issued_at', 'total_bill',
-        'payment_status', 'verified_by', 'paid_at', 'payment_notes',
+        'order_id',
+        'bill_number',
+        'issued_at',
+        'total_bill',
+        'payment_status',
+        'verified_by',
+        'paid_at',
+        'payment_notes',
     ];
 
     protected $casts = [
@@ -31,7 +37,7 @@ class Bill extends Model
 
     public function order(): BelongsTo
     {
-        return $this->belongsTo(Order::class, 'order_id', 'id_order');
+        return $this->belongsTo('App\\Models\\Order', 'order_id', 'id_order');
     }
 
     public function verifier(): BelongsTo
@@ -64,7 +70,7 @@ class Bill extends Model
             . "No. Tagihan: {$this->bill_number}\n"
             . "Kode Pesanan: {$this->order->order_code}\n"
             . 'Total: Rp' . number_format((float) $this->total_bill, 0, ',', '.') . "\n"
-            . 'Silakan transfer lalu kirim bukti pembayaran melalui WhatsApp ini. Terima kasih.';
+            . 'Silakan transfer lalu kirim bukti pembayaran melalui WhatsApp. Terima kasih.';
 
         return 'https://wa.me/' . $phone . '?text=' . rawurlencode($text);
     }

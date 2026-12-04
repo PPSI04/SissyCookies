@@ -21,11 +21,14 @@ class ProductionSchedule extends Model
         'notes',
     ];
 
-    protected $casts = [
-        'production_date' => 'date',
-        'max_quota'       => 'integer',
-        'is_open'         => 'boolean',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'production_date' => 'date',
+            'max_quota'       => 'integer',
+            'is_open'         => 'boolean',
+        ];
+    }
 
     // Relasi: satu jadwal produksi bisa punya banyak pesanan
     public function orders(): HasMany
@@ -33,25 +36,34 @@ class ProductionSchedule extends Model
         return $this->hasMany(Order::class, 'schedule_id', 'id_schedule');
     }
 
-    /** Jumlah unit kuota yang sedang dipakai oleh pesanan aktif pada tanggal ini. */
-    public function usedQuota(): int
+    /**
+     * Qused(t): total unit kuota pesanan aktif (selain Dibatalkan/Ditolak) pada tanggal ini (SDD Bab 6.1).
+     */
+    public function usedQuota(?int $excludeOrderId = null): int
     {
-        if (array_key_exists('used_quota', $this->attributes)) {
+        if ($excludeOrderId === null && array_key_exists('used_quota', $this->attributes)) {
             return (int) $this->attributes['used_quota'];
         }
 
-        return (int) $this->orders()->activeQuota()->sum('total_quota_units');
+        return (int) $this->orders()
+            ->activeQuota()
+            ->when($excludeOrderId, fn ($q) => $q->where('id_order', '!=', $excludeOrderId))
+            ->sum('total_quota_units');
     }
 
-    /** Sisa kuota produksi yang masih tersedia. */
-    public function remainingQuota(): int
+    /**
+     * Qrem(t) = Qmax(t) - Qused(t).
+     */
+    public function remainingQuota(?int $excludeOrderId = null): int
     {
-        return max(0, (int) $this->max_quota - $this->usedQuota());
+        return max(0, (int) $this->max_quota - $this->usedQuota($excludeOrderId));
     }
 
-    /** Mengecek apakah jadwal buka dan cukup menampung sejumlah unit kuota. */
-    public function canAccommodate(int $units): bool
+    /**
+     * Mengecek apakah jadwal buka dan cukup menampung sejumlah unit kuota.
+     */
+    public function canAccommodate(int $units, ?int $excludeOrderId = null): bool
     {
-        return $this->is_open && $this->remainingQuota() >= $units;
+        return $this->is_open && $this->remainingQuota($excludeOrderId) >= $units;
     }
 }

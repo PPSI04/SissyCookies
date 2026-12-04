@@ -111,8 +111,8 @@
                 @auth
                     @if (auth()->user()->isAdmin())
                         <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.bills.*') ? 'active' : '' }}"
-                               href="{{ route('admin.bills.index') }}">Transactions</a>
+                            <a class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}"
+                               href="{{ route('admin.orders.index') }}">Orders</a>
                         </li>
                     @endif
                 @endauth
