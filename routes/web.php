@@ -32,6 +32,9 @@ Route::get('/home', function () {
 // --- Modul Transaksi & Total Otomatis (WBS 5.2.2) ---
 require __DIR__.'/billing.php';
 
+// --- Modul pengelolaan & konfirmasi pesanan (WBS 5.2.1) ---
+require __DIR__.'/admin.php';
+
 // Customer
 Route::middleware('auth')->group(function () {
     Route::get('/pesanan/buat', [OrderController::class, 'create'])->name('orders.create');

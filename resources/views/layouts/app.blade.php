@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -50,84 +49,80 @@
                 </ul>
 
                 <!-- Authentication Links -->
-<ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+                <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
 
-    @guest
-        @if (Route::has('login'))
-            <li class="nav-item">
-                <a class="btn btn-outline-light btn-sm px-3"
-                   href="{{ route('login') }}">
-                    Login
-                </a>
-            </li>
-        @endif
+                    @guest
+                        @if (Route::has('login'))
+                            <li class="nav-item">
+                                <a class="btn btn-outline-light btn-sm px-3"
+                                   href="{{ route('login') }}">
+                                    Login
+                                </a>
+                            </li>
+                        @endif
 
-        @if (Route::has('register'))
-            <li class="nav-item">
-                <a class="btn btn-light btn-sm px-3"
-                   href="{{ route('register') }}">
-                    Register
-                </a>
-            </li>
-        @endif
+                        @if (Route::has('register'))
+                            <li class="nav-item">
+                                <a class="btn btn-light btn-sm px-3"
+                                   href="{{ route('register') }}">
+                                    Register
+                                </a>
+                            </li>
+                        @endif
 
-    @else
-        {{-- Admin Navigation --}}
-        @if (Auth::user()->role === 'admin')
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('admin.dashboard') }}">
-                    Admin Dashboard
-                </a>
-            </li>
+                    @else
+                        {{-- Admin Navigation --}}
+                        @if (Auth::user()->role === 'admin')
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('admin.dashboard') }}">
+                                    Admin Dashboard
+                                </a>
+                            </li>
 
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('admin.schedules.index') }}">
-                    Production Schedule
-                </a>
-            </li>
-        @endif
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}"
+                                   href="{{ route('admin.orders.index') }}">
+                                    Orders
+                                </a>
+                            </li>
 
-        {{-- User Dropdown --}}
-        <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle"
-               href="#"
-               id="navbarDropdown"
-               role="button"
-               data-bs-toggle="dropdown"
-               aria-expanded="false">
-                {{ Auth::user()->name }}
-            </a>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('admin.schedules.index') }}">
+                                    Production Schedule
+                                </a>
+                            </li>
+                        @endif
 
-            <ul class="dropdown-menu dropdown-menu-end"
-                aria-labelledby="navbarDropdown">
-                <li>
-                    <a class="dropdown-item"
-                       href="{{ route('logout') }}"
-                       onclick="event.preventDefault();
-                       document.getElementById('logout-form').submit();">
-                        Logout
-                    </a>
-                </li>
-                @auth
-                    @if (auth()->user()->isAdmin())
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}"
-                               href="{{ route('admin.orders.index') }}">Orders</a>
+                        {{-- User Dropdown --}}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle"
+                               href="#"
+                               id="navbarDropdown"
+                               role="button"
+                               data-bs-toggle="dropdown"
+                               aria-expanded="false">
+                                {{ Auth::user()->name }}
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-end"
+                                aria-labelledby="navbarDropdown">
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="{{ route('logout') }}"
+                                       onclick="event.preventDefault();
+                                       document.getElementById('logout-form').submit();">
+                                        Logout
+                                    </a>
+                                </li>
+                            </ul>
                         </li>
-                    @endif
-                @endauth
-            </ul>
-            <div class="d-flex gap-2 align-items-center">
-                @guest
-                    <a class="btn btn-outline-light btn-sm px-3" href="{{ route('login') }}">Login</a>
-                    <a class="btn btn-light btn-sm px-3" href="{{ route('register') }}">Register</a>
-                @else
-                    <span class="text-white small">{{ auth()->user()->name }}</span>
-                    <form method="POST" action="{{ route('logout') }}" class="m-0">
-                        @csrf
-                        <button class="btn btn-outline-light btn-sm px-3">Logout</button>
-                    </form>
-                @endguest
+                    @endguest
+                </ul>
+
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                    @csrf
+                </form>
+
             </div>
         </div>
     </nav>
