@@ -14,7 +14,7 @@ class Order extends Model
     public const MENUNGGU_KONFIRMASI = 'Menunggu Konfirmasi';
     public const DIKONFIRMASI        = 'Dikonfirmasi';
     public const DIPRODUKSI          = 'Diproduksi';
-    public const SIAP                = 'Siap';
+    public const SIAP                = 'Ready';
     public const SELESAI             = 'Selesai';
     public const DIBATALKAN          = 'Dibatalkan';
     public const DITOLAK             = 'Ditolak';
@@ -163,8 +163,8 @@ class Order extends Model
     {
         return match ($this->order_status) {
             self::MENUNGGU_KONFIRMASI => 'text-bg-warning',
-            self::DIKONFIRMASI        => 'text-bg-info',
-            self::DIPRODUKSI          => 'text-bg-primary',
+            self::DIKONFIRMASI        => 'text-bg-primary',
+            self::DIPRODUKSI          => 'text-bg-info',
             self::SIAP                => 'text-bg-success',
             self::SELESAI             => 'text-bg-dark',
             default                   => 'text-bg-danger',   // Dibatalkan, Ditolak

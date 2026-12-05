@@ -75,7 +75,7 @@ class AdminOrderController extends Controller
         return view('admin.orders.show', compact('order', 'schedules'));
     }
 
-    /** Maju satu langkah: Dikonfirmasi -> Diproduksi -> Siap -> Selesai. */
+    /** Dikonfirmasi -> Diproduksi -> Siap -> Selesai. */
     public function updateStatus(Request $request, Order $order): RedirectResponse
     {
         $data = $request->validate([
