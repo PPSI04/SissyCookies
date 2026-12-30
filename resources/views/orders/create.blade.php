@@ -1,11 +1,16 @@
 @extends('layouts.app')
 
 @section('content')
+<style>
+    .btn-tosca, .btn-tosca:visited { background-color: #008080; border-color: #008080; color: #fff; }
+    .btn-tosca:hover, .btn-tosca:focus { background-color: #20B2AA; border-color: #20B2AA; color: #fff; }
+    .card-header-tosca { background-color: #008080; color: #fff; }
+</style>
 <div class="container">
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card">
-                <div class="card-header">{{ __('Buat Pesanan Baru') }}</div>
+                <div class="card-header card-header-tosca">{{ __('New Order') }}</div>
 
                 <div class="card-body">
                     @if ($errors->any())
@@ -18,15 +23,15 @@
                         </div>
                     @endif
 
-                    <form method="POST" action="{{ route('orders.store') }}">
+                    <form method="POST" action="{{ route('orders.preview') }}">
                         @csrf
 
                         <table class="table align-middle">
                             <thead>
                                 <tr>
-                                    <th>Varian Produk</th>
-                                    <th>Harga</th>
-                                    <th style="width: 120px">Jumlah</th>
+                                    <th>{{ __('Product Variant') }}</th>
+                                    <th>{{ __('Price') }}</th>
+                                    <th style="width: 120px">{{ __('Quantity') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -51,12 +56,20 @@
                         </table>
 
                         <div class="mb-3">
-                            <label for="customer_notes" class="form-label">{{ __('Catatan (opsional)') }}</label>
+                            <label for="requested_date" class="form-label">{{ __('Requested Ready Date') }}</label>
+                            <input type="date" id="requested_date" name="requested_date"
+                                   class="form-control" min="{{ $minDate }}"
+                                   value="{{ old('requested_date', $minDate) }}" required>
+                            <div class="form-text">{{ __('Orders must be placed at least 2 days before the requested date.') }}</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="customer_notes" class="form-label">{{ __('Notes (optional)') }}</label>
                             <textarea id="customer_notes" name="customer_notes" class="form-control" rows="2"></textarea>
                         </div>
 
-                        <button type="submit" class="btn btn-primary">
-                            {{ __('Pesan Sekarang') }}
+                        <button type="submit" class="btn btn-tosca">
+                            {{ __('Review Order') }}
                         </button>
                     </form>
                 </div>

@@ -1,47 +1,19 @@
 <?php
 
-use Illuminate\Support\Facades\Auth;
-use App\Http\Controllers\ProductController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductionScheduleController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-
-Route::get('/', [ProductController::class, 'index'])
-    ->name('home');
-
-// Modul login & hak akses
-Auth::routes();
-
-Route::get('/products/{product}', [ProductController::class, 'show'])
-    ->name('products.show');
-
-Route::get('/variants/{variant}', [ProductController::class, 'showVariant'])
-    ->name('variants.show');
+// --- Modul Informasi Produk & Stok (WBS 5.1.2) ---
+Route::get('/', [ProductController::class, 'index'])->name('home');
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
+Route::get('/variants/{variant}', [ProductController::class, 'showVariant'])->name('variants.show');
 
 // --- Autentikasi (laravel/ui) ---
 Auth::routes();
-
-// Tujuan setelah login (LoginController::$redirectTo = '/home'): admin → Transactions, customer → katalog.
-Route::get('/home', function () {
-    return Auth::user()->role === 'admin'
-        ? redirect()->route('admin.bills.index')
-        : redirect()->route('home');
-})->middleware('auth')->name('home.redirect');
-
-// --- Modul Transaksi & Total Otomatis (WBS 5.2.2) ---
-require __DIR__.'/billing.php';
-
-// --- Modul pengelolaan & konfirmasi pesanan (WBS 5.2.1) ---
-require __DIR__.'/admin.php';
-
-// Customer
-Route::middleware('auth')->group(function () {
-    Route::get('/pesanan/buat', [OrderController::class, 'create'])->name('orders.create');
-    Route::post('/pesanan', [OrderController::class, 'store'])->name('orders.store');
-    Route::get('/pesanan/saya', [OrderController::class, 'myOrders'])->name('orders.index');
-    Route::get('/pesanan/{order}', [OrderController::class, 'show'])->name('orders.show');
-});
 
 // Tujuan setelah login: Admin ke dashboard, Customer ke katalog
 Route::get('/home', function () {
@@ -49,32 +21,32 @@ Route::get('/home', function () {
         ? redirect()->route('admin.dashboard')
         : redirect()->route('home');
 })->middleware('auth')->name('home.redirect');
- 
+
+// --- Modul Transaksi & Total Otomatis (WBS 5.2.2) ---
 require __DIR__.'/billing.php';
 
-// Admin: Dashboard and Production Schedule Management
+// --- Modul Pengelolaan & Konfirmasi Pesanan (WBS 5.2.1) ---
+require __DIR__.'/admin.php';
+
+// --- Modul Pemesanan Produk ---
+Route::middleware('auth')->group(function () {
+    Route::get('/pesanan/buat', [OrderController::class, 'create'])->name('orders.create');
+    Route::post('/pesanan/preview', [OrderController::class, 'preview'])->name('orders.preview');
+    Route::post('/pesanan', [OrderController::class, 'store'])->name('orders.store');
+    Route::get('/pesanan/saya', [OrderController::class, 'myOrders'])->name('orders.index');
+    Route::get('/pesanan/{order}', [OrderController::class, 'show'])->name('orders.show');
+});
+
+// --- Modul Kuota Produksi (WBS 5.3.3) ---
 Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
+        Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
 
-        // Dashboard
-        Route::view('/dashboard', 'admin.dashboard')
-            ->name('dashboard');
-
-        // Production Schedule Management
-        Route::get('/kuota-produksi', [ProductionScheduleController::class, 'index'])
-            ->name('schedules.index');
-
-        Route::post('/kuota-produksi', [ProductionScheduleController::class, 'store'])
-            ->name('schedules.store');
-
-        Route::put('/kuota-produksi/{schedule}', [ProductionScheduleController::class, 'update'])
-            ->name('schedules.update');
-
-        Route::patch('/kuota-produksi/{schedule}/toggle', [ProductionScheduleController::class, 'toggle'])
-            ->name('schedules.toggle');
-
-        Route::delete('/kuota-produksi/{schedule}', [ProductionScheduleController::class, 'destroy'])
-            ->name('schedules.destroy');
+        Route::get('/kuota-produksi', [ProductionScheduleController::class, 'index'])->name('schedules.index');
+        Route::post('/kuota-produksi', [ProductionScheduleController::class, 'store'])->name('schedules.store');
+        Route::put('/kuota-produksi/{schedule}', [ProductionScheduleController::class, 'update'])->name('schedules.update');
+        Route::patch('/kuota-produksi/{schedule}/toggle', [ProductionScheduleController::class, 'toggle'])->name('schedules.toggle');
+        Route::delete('/kuota-produksi/{schedule}', [ProductionScheduleController::class, 'destroy'])->name('schedules.destroy');
     });
